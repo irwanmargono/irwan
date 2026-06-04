@@ -1,1 +1,403 @@
-# irwan
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dr. Irwan Arif Margono, Sp.PD</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --deep-teal: #1A4A4A;
+    --teal: #2A6B6B;
+    --teal-light: #3D8C8C;
+    --gold: #B8922A;
+    --gold-light: #D4AD5A;
+    --text-dark: #1C2B2B;
+    --text-mid: #4A5E5E;
+    --text-light: #7A9090;
+    --border: rgba(26,74,74,0.12);
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Subtle background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(42,107,107,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(184,146,42,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .photo-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold), var(--teal), var(--gold));
+    opacity: 0.7;
+    animation: spin 8s linear infinite;
+  }
+
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: var(--cream);
+  }
+
+  .photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--deep-teal);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .ornament-line { flex: 1; height: 1px; background: var(--border); }
+  .ornament-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+  .section:nth-child(6) { animation-delay: 0.5s; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  /* ── ABOUT CARD ── */
+  .about-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    line-height: 1.7;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+  }
+
+  .about-card p { margin-bottom: 10px; }
+  .about-card p:last-child { margin-bottom: 0; }
+
+  /* ── COMPETENCY GRID ── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .comp-item {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .comp-item:hover {
+    border-color: var(--teal-light);
+    transform: translateY(-1px);
+  }
+
+  .comp-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--teal), var(--deep-teal));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── PRACTICE CARDS ── */
+  .practice-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .practice-card:hover {
+    box-shadow: 0 8px 24px rgba(26,74,74,0.08);
+    transform: translateY(-2px);
+  }
+
+  .practice-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--deep-teal);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .practice-name span { font-size: 16px; }
+
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #25D366, #1DA851);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .wa-btn:hover { opacity: 0.9; transform: scale(1.01); }
+
+  .wa-btn svg { flex-shrink: 0; }
+
+  /* ── LINK BUTTON ── */
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-btn::after {
+    content: '→';
+    position: absolute;
+    right: 18px;
+    font-size: 1rem;
+    color: var(--teal-light);
+    transition: transform 0.2s;
+  }
+
+  .link-btn:hover {
+    border-color: var(--teal-light);
+    box-shadow: 0 6px 20px rgba(26,74,74,0.07);
+    transform: translateY(-1px);
+  }
+
+  .link-btn:hover::after { transform: translateX(3px); }
+
+  .link-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), var(--deep-teal));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .link-text-wrap { flex: 1; }
+  .link-title { font-weight: 500; font-size: 0.9rem; color: var(--deep-teal); margin-bottom: 2px; }
+  .link-desc { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="photo-wrap">
+      <img class="photo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEid33LxKLWUHlp918KGCzdADR6DWbwEh4bOFQvGCT4w1yarHH_7VCnVxqrOPWTzyirD1W_40CuLG_XaHzdKfo-PGaH6hjwWAasJiXac6431_CGddcv4FWEbjv1wRNuY19V9PHTsnyCfLFybXrpJ9oSiqXVjrJnPYlRXcephKQealRHgOoDyIBdtSPmRvCFX/s1600/Irwan%20sp.pd.png" alt="dr. Irwan Arif Margono, Sp.PD">
+    </div>
+    <div class="name">dr. Irwan Arif Margono, Sp.PD</div>
+    <div class="title">Dokter Spesialis Penyakit Dalam</div>
+    <div class="subtitle">Internis · Internal Medicine Specialist</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-label">Tentang</div>
+    <div class="about-card">
+      <p><strong>Dokter Spesialis Penyakit Dalam (Internis)</strong> adalah dokter yang memiliki keahlian dalam mendiagnosis, mengelola, dan mengobati berbagai penyakit pada organ internal orang dewasa — mencakup jantung, paru, ginjal, hati, saluran cerna, sistem endokrin, darah, hingga sistem imun.</p>
+      <p>Sebagai internis, saya melayani pasien dengan pendekatan <em>holistik dan berbasis bukti ilmiah</em>, baik untuk penanganan penyakit akut di rumah sakit maupun tata laksana penyakit kronik jangka panjang.</p>
+    </div>
+  </div>
+
+  <!-- COMPETENCIES -->
+  <div class="section">
+    <div class="section-label">Kompetensi Klinis</div>
+    <div class="comp-grid">
+      <div class="comp-item"><div class="comp-icon">🫀</div>Penyakit Jantung</div>
+      <div class="comp-item"><div class="comp-icon">🫁</div>Penyakit Paru</div>
+      <div class="comp-item"><div class="comp-icon">🩸</div>Diabetes Melitus</div>
+      <div class="comp-item"><div class="comp-icon">🧪</div>Tiroid & Endokrin</div>
+      <div class="comp-item"><div class="comp-icon">💧</div>Penyakit Ginjal</div>
+      <div class="comp-item"><div class="comp-icon">🔴</div>Kelainan Darah</div>
+      <div class="comp-item"><div class="comp-icon">🫃</div>Saluran Cerna & Hati</div>
+      <div class="comp-item"><div class="comp-icon">🛡️</div>Penyakit Autoimun</div>
+      <div class="comp-item"><div class="comp-icon">🦠</div>Penyakit Infeksi</div>
+      <div class="comp-item"><div class="comp-icon">❤️‍🩹</div>Hipertensi</div>
+      <div class="comp-item"><div class="comp-icon">🦴</div>Gout & Reumatik</div>
+      <div class="comp-item"><div class="comp-icon">⚡</div>Gangguan Elektrolit</div>
+    </div>
+  </div>
+
+  <!-- PRACTICE LOCATIONS -->
+  <div class="section">
+    <div class="section-label">Tempat Praktik</div>
+
+    <div class="practice-card">
+      <div class="practice-name"><span>🏥</span> RSU Siti Asiyah Bumiayu</div>
+      <a class="wa-btn" href="https://wa.me/6285179855182" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.524 5.855L0 24l6.335-1.498C8.024 23.449 9.976 24 12 24c6.627 0 12-5.373 12-12S18.625 0 11.998 0zM12 22c-1.893 0-3.657-.516-5.168-1.413l-.37-.22-3.76.888.925-3.651-.242-.378C2.547 15.669 2 13.898 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Daftar via WhatsApp
+      </a>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-name"><span>🏥</span> RSUD Bumiayu</div>
+      <a class="wa-btn" href="https://wa.me/6281160601006" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.524 5.855L0 24l6.335-1.498C8.024 23.449 9.976 24 12 24c6.627 0 12-5.373 12-12S18.625 0 11.998 0zM12 22c-1.893 0-3.657-.516-5.168-1.413l-.37-.22-3.76.888.925-3.651-.242-.378C2.547 15.669 2 13.898 2 12 2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Daftar via WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section">
+    <div class="section-label">Tautan Lainnya</div>
+    <a class="link-btn" href="https://drsppd.com" target="_blank" rel="noopener">
+      <div class="link-icon">🩺</div>
+      <div class="link-text-wrap">
+        <div class="link-title">drsppd.com</div>
+        <div class="link-desc">Website Dokter Spesialis Penyakit Dalam</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">
+    © 2026 dr. Irwan Arif Margono, Sp.PD · Bumiayu, Jawa Tengah
+  </div>
+
+</div>
+</body>
+</html>
+
